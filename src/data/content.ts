@@ -14,7 +14,8 @@ export type ProjectItem = {
 export type SnapshotItem = {
   name: string;
   duration: string;
-  image: string;
+  poster: string;
+  video: string;
 };
 
 export const navItems = ['ABOUT', 'PROJECTS', 'CONTACT'];
@@ -68,10 +69,40 @@ export const featuredProjects: ProjectItem[] = [
 ];
 
 export const snapshots: SnapshotItem[] = [
-  { name: 'LUMEN', duration: '0:15', image: '/assets/snap-lumen.png' },
-  { name: 'AEGIS', duration: '0:15', image: '/assets/snap-aegis.png' },
-  { name: 'NEXORA', duration: '0:15', image: '/assets/snap-nexora.png' },
-  { name: 'VERTEX', duration: '0:15', image: '/assets/snap-vertex.png' },
-  { name: 'PULSE', duration: '0:15', image: '/assets/snap-pulse.png' },
-  { name: 'ORBITAL', duration: '0:15', image: '/assets/snap-orbital.png' },
+  {
+    name: 'CMSA 204',
+    duration: '0:15',
+    poster: '/assets/video_poster/CMSA_204_9x16_av.jpg',
+    video: '/assets/video_asset/CMSA_204_9x16_av.mp4',
+  },
+  {
+    name: 'CMSA 79',
+    duration: '0:15',
+    poster: '/assets/video_poster/CMSA_79_9x16_03_av.jpg',
+    video: '/assets/video_asset/CMSA_79_9x16_03_av.mp4',
+  },
+  {
+    name: 'FTA 565',
+    duration: '0:11',
+    poster: '/assets/video_poster/Fta_565_Comics_Ai_New_1_9X16_02_av.jpg',
+    video: '/assets/video_asset/Fta_565_Comics_Ai_New_1_9X16_02_av.mp4',
+  },
+  {
+    name: 'OE 1823',
+    duration: '0:15',
+    poster: '/assets/video_poster/OE_1823_9x16_av.jpg',
+    video: '/assets/video_asset/OE_1823_9x16_av.mp4',
+  },
+  {
+    name: 'OE 2456',
+    duration: '0:15',
+    poster: '/assets/video_poster/OE_2456_9x16_av.jpg',
+    video: '/assets/video_asset/OE_2456_9x16_av.mp4',
+  },
+  {
+    name: 'OE 2597',
+    duration: '0:23',
+    poster: '/assets/video_poster/OE_2597_9x16_av.jpg',
+    video: '/assets/video_asset/OE_2597_9x16_av.mp4',
+  },
 ];

@@ -3,12 +3,12 @@ import { navItems } from '../data/content';
 export default function Header() {
   return (
     <header className="site-header" role="banner">
-      <a className="brand" href="#top" aria-label="Alexi Prosto home">
+      <a className="brand" href="#top" aria-label="Alexey Viazmitinov home">
         <span className="brand-mark" aria-hidden="true">
           A
         </span>
         <span className="brand-copy">
-          <strong>ALEXI PROSTO</strong>
+          <strong>ALEXEY VIAZMITINOV</strong>
           <small>MOTION DESIGNER</small>
         </span>
       </a>

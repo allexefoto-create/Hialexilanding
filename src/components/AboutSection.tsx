@@ -10,7 +10,7 @@ export default function AboutSection() {
           <div className="about-profile">
             <div className="profile-avatar" aria-hidden="true" />
             <div>
-              <strong>ALEXI PROSTO</strong>
+              <strong>ALEXEY VIAZMITINOV</strong>
               <span>MOTION DESIGNER</span>
               <span>BASED IN EUROPE</span>
             </div>

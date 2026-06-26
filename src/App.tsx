@@ -1,4 +1,5 @@
 import AboutSection from './components/AboutSection';
+import Footer from './components/Footer';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import MotionSnapshots from './components/MotionSnapshots';
@@ -16,6 +17,7 @@ export default function App() {
         <ServicesSection />
         <MotionSnapshots />
       </main>
+      <Footer />
     </div>
   );
 }

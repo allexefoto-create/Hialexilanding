@@ -10,7 +10,7 @@ export default function Hero() {
         <h1>
           HI, I&apos;M
           <br />
-          ALEXI
+          ALEXEY
         </h1>
         <p>
           I create bold visuals,
@@ -31,7 +31,7 @@ export default function Hero() {
           <ProfileCard
             className="hero-profile-card"
             avatarUrl="/assets/hero-art.png"
-            avatarAlt="Portrait of Alexi Prosto"
+            avatarAlt="Portrait of Alexey Viazmitinov"
           />
         </div>
       </div>
