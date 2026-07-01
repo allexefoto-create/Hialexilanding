@@ -1,5 +1,11 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import App from './App';
+
+beforeEach(() => {
+  localStorage.clear();
+  document.documentElement.removeAttribute('data-theme');
+});
 
 test('renders the Alexey landing shell', () => {
   render(<App />);
@@ -34,5 +40,32 @@ test('renders the hero portrait inside a framed profile card', () => {
   expect(screen.getByTestId('hero-portrait-frame')).toBeInTheDocument();
   expect(
     screen.getByAltText(/portrait of alexey viazmitinov/i),
+  ).toBeInTheDocument();
+});
+
+test('toggles the site theme and persists the choice', async () => {
+  const user = userEvent.setup();
+  render(<App />);
+
+  const toggle = screen.getByRole('button', { name: /switch to light theme/i });
+  expect(document.documentElement.dataset.theme).toBe('dark');
+
+  await user.click(toggle);
+
+  expect(document.documentElement.dataset.theme).toBe('light');
+  expect(localStorage.getItem('theme')).toBe('light');
+  expect(
+    screen.getByRole('button', { name: /switch to dark theme/i }),
+  ).toBeInTheDocument();
+});
+
+test('uses the saved theme on first render', () => {
+  localStorage.setItem('theme', 'light');
+
+  render(<App />);
+
+  expect(document.documentElement.dataset.theme).toBe('light');
+  expect(
+    screen.getByRole('button', { name: /switch to dark theme/i }),
   ).toBeInTheDocument();
 });

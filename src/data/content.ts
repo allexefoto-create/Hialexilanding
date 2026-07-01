@@ -84,8 +84,8 @@ export const snapshots: SnapshotItem[] = [
   {
     name: 'FTA 565',
     duration: '0:11',
-    poster: '/assets/video_poster/Fta_565_Comics_Ai_New_1_9X16_02_av.jpg',
-    video: '/assets/video_asset/Fta_565_Comics_Ai_New_1_9X16_02_av.mp4',
+    poster: '/assets/video_poster/ftacut.jpg',
+    video: '/assets/video_asset/ftacut.mp4',
   },
   {
     name: 'OE 1823',

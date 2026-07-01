@@ -1,6 +1,14 @@
 import { navItems } from '../data/content';
+import { Theme } from '../hooks/useTheme';
 
-export default function Header() {
+type HeaderProps = {
+  theme: Theme;
+  toggleTheme: () => void;
+};
+
+export default function Header({ theme, toggleTheme }: HeaderProps) {
+  const nextTheme = theme === 'dark' ? 'light' : 'dark';
+
   return (
     <header className="site-header" role="banner">
       <a className="brand" href="#top" aria-label="Alexey Viazmitinov home">
@@ -19,6 +27,18 @@ export default function Header() {
           </a>
         ))}
       </nav>
+      <button
+        className="theme-toggle"
+        type="button"
+        aria-label={`Switch to ${nextTheme} theme`}
+        onClick={toggleTheme}
+        aria-pressed={theme === 'light'}
+      >
+        <span className="theme-toggle-track" aria-hidden="true">
+          <span className="theme-toggle-thumb" />
+        </span>
+        <span className="sr-only">{theme === 'dark' ? 'LIGHT' : 'DARK'}</span>
+      </button>
     </header>
   );
 }

@@ -5,11 +5,14 @@ import Hero from './components/Hero';
 import MotionSnapshots from './components/MotionSnapshots';
 import SelectedWorksStrip from './components/SelectedWorksStrip';
 import ServicesSection from './components/ServicesSection';
+import { useTheme } from './hooks/useTheme';
 
 export default function App() {
+  const { theme, toggleTheme } = useTheme();
+
   return (
-    <div className="page-shell">
-      <Header />
+    <div className="page-shell" data-theme={theme}>
+      <Header theme={theme} toggleTheme={toggleTheme} />
       <main>
         <Hero />
         <SelectedWorksStrip />
