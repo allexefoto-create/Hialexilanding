@@ -416,7 +416,7 @@ h2 { font-size: clamp(2.7rem, 5.2vw, 5.3rem); }
   border-top: 1px solid var(--line);
 }
 
-.gallery-head, .gallery-controls, .card-caption, .player-head, .player-foot {
+.gallery-head, .gallery-controls, .player-head, .player-foot {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -457,7 +457,7 @@ h2 { font-size: clamp(2.7rem, 5.2vw, 5.3rem); }
 
 .snapshots-rail::-webkit-scrollbar { display: none; }
 .snapshot-card { scroll-snap-align: start; text-align: left; min-width: 0; }
-.snapshot-card:focus-visible { outline-offset: -2px; border-radius: 24px 24px 0 0; }
+.snapshot-card:focus-visible { outline-offset: -2px; border-radius: clamp(20px, 2vw, 32px); }
 .snapshot-card:focus-visible img { filter: grayscale(0); }
 
 .snapshot-media {
@@ -498,15 +498,6 @@ h2 { font-size: clamp(2.7rem, 5.2vw, 5.3rem); }
   .snapshot-card:hover img { transform: scale(1.04); filter: grayscale(0); }
   .snapshot-card:hover .snapshot-play { transform: scale(1.08); }
 }
-
-.card-caption {
-  font: 600 1.1rem var(--font-ui);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 16px 3px 6px;
-}
-
-.card-caption span { color: var(--muted); font: 0.87rem var(--font-body); }
 
 html:has(.player[open]) { overflow: hidden; }
 .player::backdrop { background: rgba(3, 4, 6, 0.95); backdrop-filter: blur(12px); }

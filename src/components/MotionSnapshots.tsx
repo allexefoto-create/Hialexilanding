@@ -56,9 +56,8 @@ export default function MotionSnapshots() {
       <div className="snapshots-rail" ref={rail}>
         {snapshots.map((item, index) => (
           <button type="button" className="snapshot-card" key={item.name}
-            aria-haspopup="dialog"
+            aria-haspopup="dialog" aria-label={`Play ${item.title} video, ${item.duration}`}
             onClick={() => setActive(index)}>
-            <span className="sr-only">Play</span>
             <span className="snapshot-media">
               <img src={item.poster} alt="" width="360" height="640" loading="lazy" />
               <span className="snapshot-play" aria-hidden="true">
@@ -67,8 +66,6 @@ export default function MotionSnapshots() {
                 </svg>
               </span>
             </span>
-            <span className="card-caption">{item.title} <span>{item.duration}</span></span>
-            <span className="sr-only">video</span>
           </button>
         ))}
       </div>
