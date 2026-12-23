@@ -1,8 +1,9 @@
-import { useParallax } from '../hooks/useParallax';
-import ProfileCard from './ProfileCard';
+import { lazy, Suspense, useState } from 'react';
 
 import TechText from './TechText';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+
+const Lanyard = lazy(() => import('./Lanyard'));
 
 function HeroLine({ text }: { text: string }) {
   const reduced = useReducedMotion();
@@ -18,7 +19,9 @@ function HeroLine({ text }: { text: string }) {
 }
 
 export default function Hero() {
-  const parallax = useParallax();
+  const [ready, setReady] = useState(false);
+  const reduced = useReducedMotion();
+  const animated = !reduced && typeof WebGL2RenderingContext !== 'undefined';
 
   return (
     <section className="hero">
@@ -34,15 +37,25 @@ export default function Hero() {
         </a>
       </div>
 
-      <div className="hero-art-shell">
-        <div className="hero-art" ref={parallax}>
-          <div className="hero-glow" />
-          <ProfileCard
-            className="hero-profile-card"
-            avatarUrl="/assets/alexey-660.webp"
-            avatarAlt="Portrait of Alexey Viazmitinov"
-          />
-        </div>
+      <div className="badge-stage" data-testid="hero-portrait-frame" data-ready={animated && ready}>
+        <div className="hero-glow" />
+        <img className="badge-fallback" src="/assets/alexey-660.webp"
+          alt="Portrait of Alexey Viazmitinov" fetchPriority="high" />
+        {animated && (
+          <Suspense fallback={null}>
+            <Lanyard
+              frontImage="/assets/alexey-660.webp"
+              backImage="/assets/badge-back.svg"
+              strapImage="/assets/strap.svg"
+              strapColor="#353941"
+              cardColor="#17191e"
+              size={0.72}
+              strapLength={0.27}
+              breeze={0.23}
+              onReady={() => setReady(true)}
+            />
+          </Suspense>
+        )}
       </div>
     </section>
   );

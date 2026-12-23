@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1440" viewBox="0 0 1024 1440">
+<rect width="1024" height="1440" fill="#141619"/>
+<rect x="34" y="34" width="956" height="1372" rx="47" stroke="#626773" stroke-width="2" fill="none"/>
+<g fill="#e1e6ec" font-family="Arial,sans-serif">
+<g font-size="32" letter-spacing="4"><text x="88" y="195">MOTION DESIGNER</text><text x="936" y="195" text-anchor="end">01</text></g>
+<path d="M88 240H936M88 1180H936" stroke="#747c87" stroke-width="2"/>
+<path fill-rule="evenodd" d="M254 873 385 318H639L770 873H594L577 770H447L430 873ZM470 636H554L512 410Z"/>
+<g text-anchor="middle" x="512" font-weight="bold"><text x="512" y="1010" font-size="76">ALEXEY</text><text x="512" y="1102" font-size="76">VIAZMITINOV</text></g>
+<text x="88" y="1305" font-size="46" letter-spacing="2">craftpixel.art</text>
+<path d="M850 1314l75-75m-76 0h76v76" stroke="#e1e6ec" stroke-width="10" fill="none"/>
+</g></svg>

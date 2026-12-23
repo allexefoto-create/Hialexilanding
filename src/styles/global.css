@@ -715,3 +715,28 @@ html:has(.player[open]) { overflow: hidden; }
   .hero-copy h1 { color: CanvasText; }
 }
 .hero-copy h1:has(canvas) { background-image: none; }
+
+.badge-stage {
+  position: relative;
+  height: clamp(480px, 100svh - 110px, 742px);
+  border-top: 1px solid var(--line);
+}
+
+.badge-fallback {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  max-width: 85%;
+  max-height: 85%;
+  border-radius: 6%;
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+
+.badge-stage[data-ready="true"] img { visibility: hidden; }
+.badge-stage[data-ready="false"] .lanyard { visibility: hidden; }
+.lanyard:focus-visible { outline-offset: -3px; }
+
+@media (max-width: 760px) {
+  .badge-stage { height: min(119vw, 520px); }
+}

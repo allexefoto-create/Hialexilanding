@@ -12,7 +12,8 @@
   "dependencies": {
     "ogl": "^1.0.11",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^6.6.3",
