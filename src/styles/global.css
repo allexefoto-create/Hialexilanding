@@ -570,7 +570,7 @@ html:has(.player[open]) { overflow: hidden; }
   border-top: 1px solid var(--line);
 }
 
-.service-index { font-size: 1rem; color: var(--muted); }
+.service-index { color: var(--muted); }
 .service-row h3 { font-size: clamp(1.8rem, 3.5vw, 3.8rem); }
 .service-row p, .about-text p {
   color: var(--muted);
@@ -714,3 +714,4 @@ html:has(.player[open]) { overflow: hidden; }
 @media (forced-colors: active) {
   .hero-copy h1 { color: CanvasText; }
 }
+.hero-copy h1:has(canvas) { background-image: none; }
