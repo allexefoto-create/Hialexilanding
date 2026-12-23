@@ -3,12 +3,12 @@ import SectionLabel from './SectionLabel';
 export default function AboutSection() {
   return (
     <section className="about-section" id="about">
-      <SectionLabel index="01" />
-      <div className="about-grid reveal-up is-visible">
+      <SectionLabel index="03" title="PROFILE" />
+      <div className="about-grid">
         <div className="about-copy-block">
           <h2>ABOUT ME</h2>
           <div className="about-profile">
-            <div className="profile-avatar" aria-hidden="true" />
+            <img className="profile-avatar" src="/assets/alexey-360.webp" alt="" loading="lazy" />
             <div>
               <strong>ALEXEY VIAZMITINOV</strong>
               <span>MOTION DESIGNER</span>
@@ -18,20 +18,16 @@ export default function AboutSection() {
         </div>
         <div className="about-text">
           <p>
-            I create high-performing mobile ad creatives that stop the scroll
-            and drive results.
+            I’m Alexey, a motion designer based in Europe. I make short ads for
+            mobile apps, from footage cut to a beat to illustrated stories.
           </p>
           <p>
-            Specializing in motion design for app marketing, I help brands
-            increase installs, improve ROAS, and stand out in competitive
-            markets.
-          </p>
-          <p>
-            Every animation is built with one goal: turning attention into
-            action.
+            I start with one thing worth showing about the app. Then I build
+            the opening shot, timing and on-screen text around it so the idea
+            comes through even with the sound off.
           </p>
           <div className="about-actions">
-            <a href="#contact">MORE ABOUT ME ↗</a>
+            <a href="#contact">GET IN TOUCH ↗</a>
             <a href="/cv.pdf">MY CV ↗</a>
           </div>
         </div>

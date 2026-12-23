@@ -11,14 +11,14 @@ export default function App() {
   const { theme, toggleTheme } = useTheme();
 
   return (
-    <div className="page-shell" data-theme={theme}>
+    <div className="page-shell" id="top" data-theme={theme}>
       <Header theme={theme} toggleTheme={toggleTheme} />
       <main>
         <Hero />
-        <SelectedWorksStrip />
-        <AboutSection />
-        <ServicesSection />
         <MotionSnapshots />
+        <ServicesSection />
+        <AboutSection />
+        <SelectedWorksStrip />
       </main>
       <Footer />
     </div>

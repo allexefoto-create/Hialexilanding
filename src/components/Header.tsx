@@ -11,7 +11,7 @@ export default function Header({ theme, toggleTheme }: HeaderProps) {
 
   return (
     <header className="site-header" role="banner">
-      <a className="brand" href="#top" aria-label="Alexey Viazmitinov home">
+      <a className="brand" href="#top">
         <span className="brand-mark" aria-hidden="true">
           A
         </span>

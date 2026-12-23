@@ -5,6 +5,6 @@ test('renders three numbered service rows', () => {
   render(<ServicesSection />);
   expect(screen.getByText('01')).toBeInTheDocument();
   expect(screen.getByText(/ad creative design/i)).toBeInTheDocument();
-  expect(screen.getByText(/cinematic editing/i)).toBeInTheDocument();
+  expect(screen.getByText(/creative producing/i)).toBeInTheDocument();
   expect(screen.getByText(/ai visual production/i)).toBeInTheDocument();
 });

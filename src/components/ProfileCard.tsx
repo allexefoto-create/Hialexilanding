@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 import './ProfileCard.css';
 
 type ProfileCardProps = {
@@ -12,6 +13,7 @@ export default function ProfileCard({
   avatarAlt,
   className = '',
 }: ProfileCardProps) {
+  const reduced = useReducedMotion();
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const shellRef = useRef<HTMLDivElement | null>(null);
   const frameRef = useRef<number | null>(null);
@@ -26,7 +28,7 @@ export default function ProfileCard({
     const wrap = wrapRef.current;
     const shell = shellRef.current;
 
-    if (!wrap || !shell) {
+    if (reduced || !wrap || !shell) {
       return;
     }
 
@@ -92,9 +94,13 @@ export default function ProfileCard({
 
       if (frameRef.current != null) {
         window.cancelAnimationFrame(frameRef.current);
+        frameRef.current = null;
       }
+      shell.classList.remove('is-active');
+      stateRef.current = { currentX: 50, currentY: 50, targetX: 50, targetY: 50 };
+      setVars(50, 50);
     };
-  }, []);
+  }, [reduced]);
 
   return (
     <div
@@ -108,7 +114,16 @@ export default function ProfileCard({
           <div className="profile-card-shine" aria-hidden="true" />
           <div className="profile-card-glare" aria-hidden="true" />
           <div className="profile-card-grid" aria-hidden="true" />
-          <img className="profile-card-avatar" src={avatarUrl} alt={avatarAlt} loading="eager" />
+          <img
+            className="profile-card-avatar"
+            src={avatarUrl}
+            srcSet={`/assets/alexey-360.webp 360w, ${avatarUrl} 660w`}
+            sizes="(max-width: 760px) min(90vw, 360px), min(43vw, 54svh, 474px)"
+            width="660"
+            height="941"
+            alt={avatarAlt}
+            fetchPriority="high"
+          />
         </div>
       </div>
     </div>

@@ -121,17 +121,7 @@
   z-index: 0;
 }
 
-@media (max-width: 960px) {
-  .profile-card-wrap {
-    width: min(100%, 406px);
-  }
-}
-
 @media (max-width: 640px) {
-  .profile-card-wrap {
-    width: min(100%, 354px);
-  }
-
   .profile-card-surface {
     border-radius: 26px;
   }

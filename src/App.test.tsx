@@ -26,7 +26,7 @@ test('renders all primary landing sections', () => {
 test('renders hero actions', () => {
   render(<App />);
   expect(
-    screen.getByRole('link', { name: /view projects/i }),
+    screen.getByRole('link', { name: /watch my work/i }),
   ).toBeInTheDocument();
 });
 
@@ -68,4 +68,15 @@ test('uses the saved theme on first render', () => {
   expect(
     screen.getByRole('button', { name: /switch to dark theme/i }),
   ).toBeInTheDocument();
+});
+
+test('places projects after the hero and keeps navigation, contact and the CV destination intact', () => {
+  const { container } = render(<App />);
+  const sections = container.querySelectorAll('main > section');
+  expect(sections[1]).toHaveAttribute('id', 'projects');
+  for (const link of container.querySelectorAll('a[href^="#"]')) {
+    expect(container.querySelector(link.getAttribute('href')!)).not.toBeNull();
+  }
+  expect(screen.getByRole('link', { name: /get in touch/i })).toHaveAttribute('href', '#contact');
+  expect(screen.getByRole('link', { name: /my cv/i })).toHaveAttribute('href', '/cv.pdf');
 });

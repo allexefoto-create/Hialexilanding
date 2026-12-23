@@ -5,32 +5,26 @@ export default function Hero() {
   const parallax = useParallax();
 
   return (
-    <section className="hero" id="top">
-      <div className="hero-copy reveal-up is-visible">
+    <section className="hero">
+      <div className="hero-copy">
         <h1>
           HI, I&apos;M
           <br />
           ALEXEY
         </h1>
-        <p>
-          I create bold visuals,
-          <br />
-          rhythmic storytelling,
-          <br />
-          and memorable brand motion.
-        </p>
+        <p>I design motion ads for mobile apps, from the first hook to the final call to action.</p>
         <a className="button-primary" href="#projects">
-          <span>VIEW PROJECTS</span>
+          <span>WATCH MY WORK</span>
           <span aria-hidden="true">↗</span>
         </a>
       </div>
 
       <div className="hero-art-shell">
-        <div className="hero-art" style={parallax.style}>
+        <div className="hero-art" ref={parallax}>
           <div className="hero-glow" />
           <ProfileCard
             className="hero-profile-card"
-            avatarUrl="/assets/hero-art.png"
+            avatarUrl="/assets/alexey-660.webp"
             avatarAlt="Portrait of Alexey Viazmitinov"
           />
         </div>
