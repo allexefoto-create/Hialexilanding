@@ -25,8 +25,6 @@ export const selectedWorks: WorkItem[] = [
   { title: 'PREMIERE PRO', subtitle: 'Editing', mark: 'Pr' },
   { title: 'ADOBE PHOTOSHOP', subtitle: 'Image Work', mark: 'Ps' },
   { title: 'BLENDER', subtitle: '3D Pipeline', mark: 'Bl' },
-  { title: 'UNREAL ENGINE', subtitle: 'Realtime', mark: 'UE' },
-  { title: 'CAPCUT', subtitle: 'Short Form', mark: 'Cc' },
 ];
 
 export const services = [
