@@ -70,6 +70,22 @@ export const featuredProjects: ProjectItem[] = [
 
 export const snapshots: SnapshotItem[] = [
   {
+    name: 'OE 1823',
+    title: 'Closer look',
+    detail: 'A phone screen frames the eye in a live-action portrait.',
+    duration: '0:15',
+    poster: '/assets/video_poster/OE_1823_9x16_av.jpg',
+    video: '/assets/video_asset/OE_1823_9x16_av.mp4',
+  },
+  {
+    name: 'OE 2456',
+    title: 'Face scan',
+    detail: 'A face-scanning graphic overlays a close-up shot.',
+    duration: '0:15',
+    poster: '/assets/video_poster/OE_2456_9x16_av.jpg',
+    video: '/assets/video_asset/OE_2456_9x16_av.mp4',
+  },
+  {
     name: 'CMSA 204',
     title: 'Race day',
     detail: 'I stacked three racing shots to fit the action into a vertical frame.',
@@ -92,22 +108,6 @@ export const snapshots: SnapshotItem[] = [
     duration: '0:11',
     poster: '/assets/video_poster/ftacut.jpg',
     video: '/assets/video_asset/ftacut.mp4',
-  },
-  {
-    name: 'OE 1823',
-    title: 'Closer look',
-    detail: 'A phone screen frames the eye in a live-action portrait.',
-    duration: '0:15',
-    poster: '/assets/video_poster/OE_1823_9x16_av.jpg',
-    video: '/assets/video_asset/OE_1823_9x16_av.mp4',
-  },
-  {
-    name: 'OE 2456',
-    title: 'Face scan',
-    detail: 'A face-scanning graphic overlays a close-up shot.',
-    duration: '0:15',
-    poster: '/assets/video_poster/OE_2456_9x16_av.jpg',
-    video: '/assets/video_asset/OE_2456_9x16_av.mp4',
   },
   {
     name: 'OE 2597',
