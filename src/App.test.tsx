@@ -70,7 +70,7 @@ test('uses the saved theme on first render', () => {
   ).toBeInTheDocument();
 });
 
-test('places projects after the hero and keeps navigation, contact and the CV destination intact', () => {
+test('places projects after the hero and keeps navigation and contact intact', () => {
   const { container } = render(<App />);
   const sections = container.querySelectorAll('main > section');
   expect(sections[1]).toHaveAttribute('id', 'projects');
@@ -78,5 +78,24 @@ test('places projects after the hero and keeps navigation, contact and the CV de
     expect(container.querySelector(link.getAttribute('href')!)).not.toBeNull();
   }
   expect(screen.getByRole('link', { name: /get in touch/i })).toHaveAttribute('href', '#contact');
-  expect(screen.getByRole('link', { name: /my cv/i })).toHaveAttribute('href', '/cv.pdf');
+});
+
+test('My CV triggers both PDF downloads and reveals individual links', async () => {
+  render(<App />);
+  const downloads: string[] = [];
+  const capture = (event: MouseEvent) => {
+    if (event.target instanceof HTMLAnchorElement && event.target.hasAttribute('download')) {
+      event.preventDefault();
+      downloads.push(event.target.pathname);
+    }
+  };
+  document.addEventListener('click', capture);
+  try {
+    await userEvent.click(screen.getByRole('button', { name: /my cv/i }));
+  } finally {
+    document.removeEventListener('click', capture);
+  }
+  expect(downloads).toEqual(['/Motion_Designer_Vyazmitinov_ENG.pdf', '/Motion_Designer_Vyazmitinov_RU.pdf']);
+  expect(screen.getByRole('link', { name: /English/ })).toBeVisible();
+  expect(screen.getByRole('link', { name: /Русский/ })).toBeVisible();
 });

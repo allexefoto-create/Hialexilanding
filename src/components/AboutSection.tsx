@@ -1,6 +1,15 @@
+import { useRef, useState } from 'react';
 import SectionLabel from './SectionLabel';
 
 export default function AboutSection() {
+  const cvLinks = useRef<HTMLDivElement>(null);
+  const [showLinks, setShowLinks] = useState(false);
+
+  function downloadCVs() {
+    setShowLinks(true);
+    cvLinks.current?.querySelectorAll<HTMLAnchorElement>('a[download]').forEach(link => link.click());
+  }
+
   return (
     <section className="about-section" id="about">
       <SectionLabel index="03" title="PROFILE" />
@@ -28,7 +37,13 @@ export default function AboutSection() {
           </p>
           <div className="about-actions">
             <a href="#contact">GET IN TOUCH ↗</a>
-            <a href="/cv.pdf">MY CV ↗</a>
+            <button type="button" onClick={downloadCVs} aria-label="Download My CV in English and Russian (2 PDFs)">
+              MY CV ↓
+            </button>
+          </div>
+          <div className="cv-links" ref={cvLinks} hidden={!showLinks}>
+            <a href="/Motion_Designer_Vyazmitinov_ENG.pdf" download>English (PDF)</a>
+            <a href="/Motion_Designer_Vyazmitinov_RU.pdf" download lang="ru">Русский (PDF)</a>
           </div>
         </div>
       </div>
