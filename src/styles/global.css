@@ -602,8 +602,21 @@ html:has(.player[open]) { overflow: hidden; }
   font: 600 1rem var(--font-ui);
   letter-spacing: 0.08em;
 }
-.cv-links:not([hidden]) { display: flex; flex-wrap: wrap; gap: 0 24px; }
-.cv-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; text-decoration: underline; text-underline-offset: 4px; }
+.cv-dialog {
+  width: min(390px, 92vw);
+  padding: 0;
+  color: var(--text);
+  background: var(--hero-bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+}
+.cv-dialog::backdrop { background: rgb(0 0 0 / 65%); backdrop-filter: blur(6px); }
+.cv-panel { display: grid; gap: 12px; padding: clamp(16px, 5vw, 26px); }
+.cv-heading, .cv-panel a { display: flex; align-items: center; justify-content: space-between; }
+.cv-heading h3 { margin: 0; font: 600 1.35rem var(--font-ui); letter-spacing: .04em; }
+.cv-heading button { width: 44px; height: 44px; margin-right: -10px; font-size: 1.5rem; }
+.cv-panel a { padding: 16px; border: 1px solid var(--line-strong); border-radius: 10px; }
+.cv-panel a:is(:hover, :focus-visible) { background: var(--line); border-color: var(--text); }
 .about-actions :is(a, button):hover, .site-footer a:hover { text-decoration: underline; text-underline-offset: 5px; }
 
 .works-strip {

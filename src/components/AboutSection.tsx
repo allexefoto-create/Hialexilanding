@@ -1,14 +1,9 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import SectionLabel from './SectionLabel';
 
 export default function AboutSection() {
-  const cvLinks = useRef<HTMLDivElement>(null);
-  const [showLinks, setShowLinks] = useState(false);
-
-  function downloadCVs() {
-    setShowLinks(true);
-    cvLinks.current?.querySelectorAll<HTMLAnchorElement>('a[download]').forEach(link => link.click());
-  }
+  const cvDialog = useRef<HTMLDialogElement>(null);
+  const closeDialog = () => cvDialog.current?.close();
 
   return (
     <section className="about-section" id="about">
@@ -37,14 +32,31 @@ export default function AboutSection() {
           </p>
           <div className="about-actions">
             <a href="#contact">GET IN TOUCH ↗</a>
-            <button type="button" onClick={downloadCVs} aria-label="Download My CV in English and Russian (2 PDFs)">
+            <button type="button" aria-haspopup="dialog" onClick={() => cvDialog.current?.showModal()}>
               MY CV ↓
             </button>
           </div>
-          <div className="cv-links" ref={cvLinks} hidden={!showLinks}>
-            <a href="/Motion_Designer_Vyazmitinov_ENG.pdf" download>English (PDF)</a>
-            <a href="/Motion_Designer_Vyazmitinov_RU.pdf" download lang="ru">Русский (PDF)</a>
-          </div>
+          <dialog
+            className="cv-dialog"
+            ref={cvDialog}
+            aria-labelledby="cv-title"
+            onClick={event => {
+              if (event.target === event.currentTarget) closeDialog();
+            }}
+          >
+            <div className="cv-panel">
+              <div className="cv-heading">
+                <h3 id="cv-title">CHOOSE CV LANGUAGE</h3>
+                <button type="button" aria-label="Close" onClick={closeDialog}>×</button>
+              </div>
+              <a href="/Motion_Designer_Vyazmitinov_ENG.pdf" download onClick={closeDialog}>
+                English (PDF) <span aria-hidden="true">↓</span>
+              </a>
+              <a href="/Motion_Designer_Vyazmitinov_RU.pdf" download lang="ru" onClick={closeDialog}>
+                Русский (PDF) <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </dialog>
         </div>
       </div>
     </section>

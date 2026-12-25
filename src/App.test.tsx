@@ -80,7 +80,7 @@ test('places projects after the hero and keeps navigation and contact intact', (
   expect(screen.getByRole('link', { name: /get in touch/i })).toHaveAttribute('href', '#contact');
 });
 
-test('My CV triggers both PDF downloads and reveals individual links', async () => {
+test.each([['English', 'ENG'], ['Русский', 'RU']])('My CV waits for a choice and downloads only %s', async (language, code) => {
   render(<App />);
   const downloads: string[] = [];
   const capture = (event: MouseEvent) => {
@@ -92,10 +92,12 @@ test('My CV triggers both PDF downloads and reveals individual links', async () 
   document.addEventListener('click', capture);
   try {
     await userEvent.click(screen.getByRole('button', { name: /my cv/i }));
+    expect(screen.getByRole('dialog', { name: /choose cv language/i })).toBeVisible();
+    expect(downloads).toEqual([]);
+    await userEvent.click(screen.getByRole('link', { name: new RegExp(language) }));
+    expect(downloads).toEqual([`/Motion_Designer_Vyazmitinov_${code}.pdf`]);
+    expect(screen.queryByRole('dialog')).toBeNull();
   } finally {
     document.removeEventListener('click', capture);
   }
-  expect(downloads).toEqual(['/Motion_Designer_Vyazmitinov_ENG.pdf', '/Motion_Designer_Vyazmitinov_RU.pdf']);
-  expect(screen.getByRole('link', { name: /English/ })).toBeVisible();
-  expect(screen.getByRole('link', { name: /Русский/ })).toBeVisible();
 });
