@@ -77,7 +77,8 @@ test('places projects after the hero and keeps navigation and contact intact', (
   for (const link of container.querySelectorAll('a[href^="#"]')) {
     expect(container.querySelector(link.getAttribute('href')!)).not.toBeNull();
   }
-  expect(screen.getByRole('link', { name: /get in touch/i })).toHaveAttribute('href', '#contact');
+  expect(screen.queryByText(/get in touch/i)).not.toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'MY CV' })).toHaveTextContent('MY CV ←');
 });
 
 test.each([['English', 'ENG'], ['Русский', 'RU']])('My CV waits for a choice and downloads only %s', async (language, code) => {

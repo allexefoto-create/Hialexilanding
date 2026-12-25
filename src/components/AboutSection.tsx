@@ -30,12 +30,9 @@ export default function AboutSection() {
             the opening shot, timing and on-screen text around it so the idea
             comes through even with the sound off.
           </p>
-          <div className="about-actions">
-            <a href="#contact">GET IN TOUCH ↗</a>
-            <button type="button" aria-haspopup="dialog" onClick={() => cvDialog.current?.showModal()}>
-              MY CV ↓
-            </button>
-          </div>
+          <button className="cv-trigger" type="button" aria-haspopup="dialog" onClick={() => cvDialog.current?.showModal()}>
+            MY CV <span aria-hidden="true">←</span>
+          </button>
           <dialog
             className="cv-dialog"
             ref={cvDialog}
