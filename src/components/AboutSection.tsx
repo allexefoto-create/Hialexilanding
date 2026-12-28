@@ -22,13 +22,14 @@ export default function AboutSection() {
         </div>
         <div className="about-text">
           <p>
-            I’m Alexey, a motion designer based in Europe. I make short ads for
-            mobile apps, from footage cut to a beat to illustrated stories.
+            I'm a motion designer with extensive experience creating advertising
+            creatives for mobile apps. I specialize in 2D and 3D animation,
+            video editing, and visual design.
           </p>
           <p>
-            I start with one thing worth showing about the app. Then I build
-            the opening shot, timing and on-screen text around it so the idea
-            comes through even with the sound off.
+            I combine creative thinking, modern technology, and AI tools to
+            deliver compelling visual content that captures attention and
+            drives business results.
           </p>
           <button className="cv-trigger" type="button" aria-haspopup="dialog" onClick={() => cvDialog.current?.showModal()}>
             MY CV <span aria-hidden="true">←</span>
