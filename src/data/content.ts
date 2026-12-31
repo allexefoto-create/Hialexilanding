@@ -32,17 +32,17 @@ export const selectedWorks: WorkItem[] = [
 export const services = [
   {
     id: '01',
-    title: 'AD CREATIVE DESIGN',
+    title: 'PERFORMANCE AD CREATIVES',
     description: 'I turn app features into short ads with a clear opening and a reason to install.',
   },
   {
     id: '02',
-    title: 'CREATIVE PRODUCING',
+    title: 'CREATIVE CONCEPT DEVELOPMENT',
     description: 'I develop ad concepts, write scripts and guide each project from storyboard to final cut.',
   },
   {
     id: '03',
-    title: 'AI VISUAL PRODUCTION',
+    title: 'AI-POWERED PRODUCTION',
     description: 'I combine AI-generated scenes with animation and compositing.',
   },
 ];

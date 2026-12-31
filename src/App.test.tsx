@@ -19,7 +19,7 @@ test('renders all primary landing sections', () => {
   expect(screen.getByRole('banner')).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: /about me/i })).toBeInTheDocument();
   expect(
-    screen.getByRole('heading', { name: /ad creative design/i }),
+    screen.getByRole('heading', { name: /performance ad creatives/i }),
   ).toBeInTheDocument();
 });
 
@@ -96,9 +96,22 @@ test.each([['English', 'ENG'], ['Русский', 'RU']])('My CV waits for a cho
     expect(screen.getByRole('dialog', { name: /choose cv language/i })).toBeVisible();
     expect(downloads).toEqual([]);
     await userEvent.click(screen.getByRole('link', { name: new RegExp(language) }));
-    expect(downloads).toEqual([`/Motion_Designer_Vyazmitinov_${code}.pdf`]);
+    expect(downloads).toEqual([`/Motion_Designer_Viazmitinov_${code}.pdf`]);
     expect(screen.queryByRole('dialog')).toBeNull();
   } finally {
     document.removeEventListener('click', capture);
   }
+});
+
+test('offers social profiles and copies each contact independently', async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/aliaksei-viazmitsinau-85a14292');
+  expect(screen.getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', 'https://t.me/alexprostoo');
+  await user.click(screen.getByRole('button', { name: 'Copy email address' }));
+  expect(await navigator.clipboard.readText()).toBe('allexefoto@gmail.com');
+  expect(screen.getByRole('status')).toHaveTextContent('Email copied!');
+  await user.click(screen.getByRole('button', { name: 'Copy phone number' }));
+  expect(await navigator.clipboard.readText()).toBe('+375293777990');
+  expect(screen.getByRole('status')).toHaveTextContent('Phone number copied!');
 });

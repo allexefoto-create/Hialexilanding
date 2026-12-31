@@ -22,14 +22,13 @@ export default function AboutSection() {
         </div>
         <div className="about-text">
           <p>
-            I'm a motion designer with extensive experience creating advertising
-            creatives for mobile apps. I specialize in 2D and 3D animation,
-            video editing, and visual design.
+            I’m a motion designer specializing in performance creatives for mobile apps.
+            My work combines 2D and 3D animation, video editing and AI-generated visuals.
           </p>
           <p>
-            I combine creative thinking, modern technology, and AI tools to
-            deliver compelling visual content that captures attention and
-            drives business results.
+            I develop advertising concepts, explore different hooks and create multiple
+            ad variations for Meta and TikTok, with a focus on clear storytelling and
+            audience attention.
           </p>
           <button className="cv-trigger" type="button" aria-haspopup="dialog" onClick={() => cvDialog.current?.showModal()}>
             MY CV <span aria-hidden="true">←</span>
@@ -47,10 +46,10 @@ export default function AboutSection() {
                 <h3 id="cv-title">CHOOSE CV LANGUAGE</h3>
                 <button type="button" aria-label="Close" onClick={closeDialog}>×</button>
               </div>
-              <a href="/Motion_Designer_Vyazmitinov_ENG.pdf" download onClick={closeDialog}>
+              <a href="/Motion_Designer_Viazmitinov_ENG.pdf" download onClick={closeDialog}>
                 English (PDF) <span aria-hidden="true">↓</span>
               </a>
-              <a href="/Motion_Designer_Vyazmitinov_RU.pdf" download lang="ru" onClick={closeDialog}>
+              <a href="/Motion_Designer_Viazmitinov_RU.pdf" download lang="ru" onClick={closeDialog}>
                 Русский (PDF) <span aria-hidden="true">↓</span>
               </a>
             </div>

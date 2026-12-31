@@ -647,8 +647,37 @@ html:has(.player[open]) { overflow: hidden; }
 .footer-contacts { margin-top: 36px; }
 .footer-contacts h2 { font-size: clamp(3rem, 6vw, 6.1rem); }
 .footer-contacts a { display: block; text-align: right; line-height: 1.5; padding: 9px 0; }
-.footer-contacts a:first-child { font-size: clamp(1rem, 1.65vw, 1.5rem); }
-.footer-contacts a:last-child { color: var(--muted); }
+.contact-links {
+  position: relative;
+  display: grid;
+  flex: none;
+  font-size: clamp(1.05rem, 1.7vw, 1.55rem);
+  white-space: nowrap;
+}
+.contact-row, .social-links { display: flex; align-items: center; }
+.contact-row button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+.contact-row button:hover { background: var(--line); }
+.contact-links [role="status"] {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+}
+.contact-links [role="status"]:not(:empty) {
+  padding: 5px 10px;
+  background: var(--text);
+  color: var(--hero-bg);
+  border-radius: 6px;
+  font-size: .85rem;
+}
+/* Match the 19-character phone number to the 20-character monospace email. */
+.contact-row a[href^="tel:"] { font-size: calc(1em * 20 / 19); }
+.social-links {
+  justify-content: space-between;
+  padding-left: 44px;
+  font-size: .86em;
+  color: var(--muted);
+}
+.social-links a:hover { color: var(--text); }
 
 @media (max-width: 1060px) {
   .snapshots-rail { grid-auto-columns: calc((100% - 2 * var(--gap)) / 3); }
@@ -683,6 +712,7 @@ html:has(.player[open]) { overflow: hidden; }
   .about-grid { grid-template-columns: 1fr; }
   .about-profile { margin-top: 22px; }
   .footer-contacts { flex-direction: column; align-items: flex-start; margin-top: 22px; }
+  .contact-links { font-size: clamp(1rem, 6vw, 1.55rem); }
   .footer-contacts a { text-align: left; }
   .footer-contacts h2 { font-size: 10vw; }
 }
